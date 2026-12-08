@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { apiFetch } from '../api';
 import AppointmentCard from '../components/AppointmentCard';
 import { useAuth } from '../context/AuthContext';
@@ -113,7 +113,19 @@ const MyAppointmentsPage = () => {
       {error && <p className="alert-error">{error}</p>}
 
       {!loading && !error && filteredAppointments.length === 0 && (
-        <p className="muted-text">No appointments found.</p>
+        <div className="card empty-state">
+          <p className="empty-title">No appointments found</p>
+          <p className="muted-text">
+            {appointments.length === 0
+              ? 'You have not booked any clinic visits yet.'
+              : 'No appointments match the selected filters.'}
+          </p>
+          {appointments.length === 0 && (
+            <Link to="/book" className="btn-primary empty-cta">
+              Book Appointment
+            </Link>
+          )}
+        </div>
       )}
 
       <div className="appointments-grid">

@@ -67,7 +67,7 @@ const AppointmentCard = ({
             className="btn-danger"
             onClick={() => onCancel(appointmentNo)}
           >
-            Cancel Appointment
+            Cancel
           </button>
         </div>
       )}

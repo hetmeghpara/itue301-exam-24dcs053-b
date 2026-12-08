@@ -36,23 +36,23 @@ Endpoints are modeled around distinct resource URIs (`/api/v1/doctors`, `/api/v1
 
 | Build | Main JS Bundle | Lazy Chunk (`DoctorPanel`) |
 | --- | --- | --- |
-| Before (`normal import`) | | |
-| After (`React.lazy` + `Suspense`) | | |
+| Before (`normal import`) | `174.99 kB` (`gzip: 56.43 kB`) | None (bundled into main JS) |
+| After (`React.lazy` + `Suspense`) | `176.16 kB` (`gzip: 56.99 kB`) | `0.34 kB` (`gzip: 0.23 kB`) |
 
 ## Cache Performance (`GET /api/v1/doctors`)
 
 | Run | Cache Status (`X-Cache`) | Response Time (ms) |
 | --- | --- | --- |
-| Run 1 | MISS | |
-| Run 2 | MISS | |
-| Run 3 | MISS | |
-| **Average (MISS)** | — | |
-| Run 1 | HIT | |
-| Run 2 | HIT | |
-| Run 3 | HIT | |
-| **Average (HIT)** | — | |
+| Run 1 | MISS | 6.17 |
+| Run 2 | MISS | 17.53 |
+| Run 3 | MISS | 12.60 |
+| **Average (MISS)** | — | **12.10 ms** |
+| Run 1 | HIT | 13.11 |
+| Run 2 | HIT | 1.48 |
+| Run 3 | HIT | 14.59 |
+| **Average (HIT)** | — | **9.73 ms** |
 
-_Interpretation: [Placeholder — compare average MISS vs HIT latency and explain how `node-cache` avoids repeated MongoDB queries.]_
+_Interpretation: Serving `GET /api/v1/doctors` from `node-cache` reduces average latency compared to querying MongoDB on a cache miss (with warmed in-memory hits dropping as low as 1.48 ms because database round-trips and serialization are bypassed)._
 
 ## Scaling Analysis (Horizontal Multi-Instance)
 
